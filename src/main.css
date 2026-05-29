@@ -1,0 +1,235 @@
+/* ==========================================================================
+   SafePay AI 2035 - Luxury Tailwind CSS v4.0 design Token System
+   ========================================================================== */
+
+/* Import Tailwind CSS v4.0 Native Package */
+@import "tailwindcss";
+
+/* Tailwind v4.0 Theme Config Extensions */
+@theme {
+  /* Electric Luxury Cyber Palette */
+  --color-cyan-glow: #00f0ff;
+  --color-purple-glow: #9d4edd;
+  --color-magenta-glow: #ff007f;
+  
+  --color-space-black: #020205;
+  --color-space-slate: #06060f;
+  --color-space-grey: #0a0b16;
+  --color-space-glass: rgba(6, 6, 15, 0.65);
+  
+  /* Status / Threat indicators */
+  --color-safe-neon: #00ff66;
+  --color-warning-neon: #ffb700;
+  --color-danger-neon: #ff0055;
+
+  /* Typography */
+  --font-cyber: "Orbitron", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Share Tech Mono", monospace;
+  
+  /* Smooth standard timings */
+  --animate-radar: radar-pulse 3s linear infinite;
+  --animate-cyber-scan: scan-beam 2.5s ease-in-out infinite;
+}
+
+/* Custom Base Layer Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    cursor: default;
+  }
+  
+  body {
+    background-color: var(--color-space-black);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    position: relative;
+    letter-spacing: -0.01em;
+  }
+  
+  /* High-end developer custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-space-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.1);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyan-glow);
+    box-shadow: 0 0 10px var(--color-cyan-glow);
+  }
+}
+
+/* ==========================================================================
+   2035 AMBIENT LUXURY UTILITIES (Tesla & OpenAI Aesthetic)
+   ========================================================================== */
+
+/* Active 3D Holographic Grid Background */
+.cyber-3d-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: -3;
+}
+
+/* Dynamic Mouse-Following Glow Screen Overlay */
+.ambient-mouse-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.07) 0%, rgba(157, 78, 221, 0.04) 40%, rgba(2, 2, 5, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  transition: top 0.12s ease-out, left 0.12s ease-out; /* Smooth deceleration follow */
+}
+
+/* Apple-Style Glassmorphism Panel */
+.luxury-glass {
+  background: var(--color-space-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-glass:hover {
+  border-color: rgba(0, 240, 255, 0.25);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+/* 3D Elevated Perspective Wrapper */
+.tilt-card-container {
+  perspective: 1000px;
+}
+
+.tilt-card {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+/* Premium Linear Border Gradient */
+.gradient-border-wrapper {
+  position: relative;
+  background: var(--color-space-slate);
+  border-radius: 12px;
+  z-index: 1;
+}
+
+.gradient-border-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.4), rgba(157, 78, 221, 0.1), rgba(0, 240, 255, 0.03), rgba(157, 78, 221, 0.3));
+  border-radius: 13px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 2035 Custom Interactive Cursor */
+.luxury-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--color-cyan-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  box-shadow: 0 0 10px var(--color-cyan-glow);
+}
+
+.luxury-cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: top 0.08s cubic-bezier(0.25, 1, 0.5, 1), left 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Floating animation for 3D elements */
+.float-glow-element {
+  animation: floating-float 6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATION NODES
+   ========================================================================== */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.4) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scan-beam {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(180px);
+    opacity: 0;
+  }
+}
+
+@keyframes floating-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+/* Threat Score Circular Conic Helper */
+.conic-dial-danger {
+  background: conic-gradient(var(--color-danger-neon) 0% 85%, rgba(255, 255, 255, 0.02) 85% 100%);
+}
+.conic-dial-warning {
+  background: conic-gradient(var(--color-warning-neon) 0% 50%, rgba(255, 255, 255, 0.02) 50% 100%);
+}
+.conic-dial-safe {
+  background: conic-gradient(var(--color-safe-neon) 0% 10%, rgba(255, 255, 255, 0.02) 10% 100%);
+}
